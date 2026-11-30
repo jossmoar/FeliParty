@@ -2,9 +2,38 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Correos que pueden ver el registro en /mama (mantener igual que src/config/admins.ts).
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in ['jmonteroa1@ucenfotec.ac.cr', 'kpra27@hotmail.com'];
+    }
+
+    function datosValidos() {
+      let d = request.resource.data;
+      return d.nombre is string && d.nombre.size() > 0 && d.nombre.size() <= 80
+        && d.ninos is int && d.ninos >= 1 && d.ninos <= 20
+        && d.adultos is int && d.adultos >= 0 && d.adultos <= 20
+        && d.alergia is string && d.alergia.size() <= 200;
+    }
+
     // Cada invitado solo puede leer y editar su propia invitación.
     match /guests/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Confirmaciones de asistencia: cualquiera puede crear la suya (sin cuenta),
+    // editarla si conoce su id, y solo los administradores pueden leerlas o borrarlas.
+    match /confirmaciones/{id} {
+      allow read, delete: if esAdmin();
+      allow create: if datosValidos()
+        && request.resource.data.keys().hasOnly(['nombre', 'ninos', 'adultos', 'alergia', 'creado'])
+        && request.resource.data.creado == request.time;
+      allow update: if datosValidos()
+        && request.resource.data.keys().hasOnly(['nombre', 'ninos', 'adultos', 'alergia', 'creado', 'actualizado'])
+        && request.resource.data.creado == resource.data.creado
+        && request.resource.data.actualizado == request.time;
     }
   }
 }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hoja de entradas para imprimir</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 816px; height: 1056px; box-sizing: border-box; padding: 40px; background: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; color: #1E1B24">
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0">
+    <sc-for list="{{ entradas }}" as="e" hint-placeholder-count="8">
+      <dc-import name="Entrada" accent="{{ accent }}" hint-size="368px,244px"></dc-import>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6B1A3A","options":["#6B1A3A","#1E1B24","#5B2A4E","#2F4A6B"]},"$preview":{"width":816,"height":1056}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#6B1A3A',
+      entradas: [1, 2, 3, 4, 5, 6, 7, 8]
+    };
+  }
+}
+</script>
+</body>
+</html>

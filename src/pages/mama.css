@@ -1,0 +1,144 @@
+/* ══════════════════════════════════════════════════════════
+   PANEL DE CONFIRMACIONES (/mama)
+   Formal y claro: fondo cálido, acento ciruela, Fraunces + Inter.
+   ══════════════════════════════════════════════════════════ */
+
+.mm {
+  --fondo: #f6f4f1;
+  --tarjeta: #ffffff;
+  --borde: #e6e1da;
+  --texto: #1e1b24;
+  --texto-2: #5f5a66;
+  --texto-dato: #4a4552;
+  --acento: #5b2a4e;
+  --acento-osc: #3d1b34;
+  --acento-claro: #f1e9ef;
+  --sobre-acento-2: #ebdde6;
+  --chip: #f3f1ee;
+  --chip-texto: #3f3a46;
+  --separador: #eeeae4;
+  --serif: 'Fraunces', Georgia, serif;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Inter', system-ui, sans-serif;
+  padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px) 56px;
+}
+.mm *, .mm *::before, .mm *::after { box-sizing: border-box; }
+.mm-wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+.mm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mm-serif { font-family: var(--serif); font-weight: 500; }
+
+.mm-link {
+  min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--acento); text-decoration: underline; text-underline-offset: 3px;
+}
+.mm-link:hover { color: var(--acento-osc); }
+
+/* ── Encabezado ── */
+.mm-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+.mm-header-main { display: flex; flex-direction: column; gap: 10px; flex: 1 1 320px; }
+.mm-kicker { margin: 0; font-size: 14px; font-weight: 500; color: var(--texto-2); }
+.mm-title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.01em; }
+.mm-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; color: var(--texto-dato); }
+.mm-meta span { display: inline-flex; align-items: center; gap: 7px; }
+.mm-pill {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--texto-dato);
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 999px; padding: 7px 14px;
+}
+.mm-dot { width: 8px; height: 8px; border-radius: 4px; background: #2e7d5b; flex-shrink: 0; }
+
+/* ── Resumen ── */
+.mm-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.mm-stat {
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.mm-stat-label { font-size: 14px; font-weight: 500; color: var(--texto-2); }
+.mm-stat-num { font-family: var(--serif); font-weight: 500; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+.mm-stat-sub { font-size: 13px; }
+.mm-stat-total { background: var(--acento); border-color: var(--acento); color: #fff; }
+.mm-stat-total .mm-stat-label, .mm-stat-total .mm-stat-sub { color: var(--sobre-acento-2); }
+
+/* ── Alergias ── */
+.mm-alergias {
+  background: #fff8ec; border: 1px solid #f1dfbf; border-radius: 18px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.mm-alergias-head { display: flex; align-items: center; gap: 10px; }
+.mm-alergias h2 { margin: 0; font-size: 16px; font-weight: 600; color: #5c3800; }
+.mm-alergias-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.mm-alergia-chip { font-size: 14px; color: #3d2a10; background: #fff; border: 1px solid #f1dfbf; border-radius: 10px; padding: 7px 12px; }
+.mm-alergia-chip strong { font-weight: 600; }
+
+/* ── Lista ── */
+.mm-lista { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; overflow: hidden; }
+.mm-lista-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 20px 22px; }
+.mm-lista-title { display: flex; align-items: baseline; gap: 10px; }
+.mm-lista-title h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 24px; }
+.mm-lista-title span { font-size: 14px; color: var(--texto-2); }
+.mm-buscar { position: relative; flex: 1 1 220px; max-width: 320px; }
+.mm-buscar svg { position: absolute; left: 14px; top: 13px; }
+.mm-buscar input {
+  width: 100%; height: 44px; border: 1px solid #dad4cc; border-radius: 12px; padding: 0 14px 0 40px;
+  font: inherit; font-size: 15px; color: var(--texto); background: #faf9f7;
+}
+.mm-buscar input:focus { outline: 2px solid var(--acento); outline-offset: 1px; border-color: var(--acento); }
+
+.mm-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px 22px; border-top: 1px solid var(--separador); }
+.mm-fila-quien { flex: 1 1 240px; display: flex; align-items: center; gap: 14px; min-width: 0; }
+.mm-avatar {
+  width: 42px; height: 42px; flex-shrink: 0; border-radius: 21px; background: var(--acento-claro); color: var(--acento);
+  display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600;
+}
+.mm-fila-nombre { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mm-fila-nombre strong { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.mm-fila-nombre span { font-size: 14px; color: var(--texto-2); }
+.mm-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 260px; }
+.mm-chip { font-size: 13px; font-weight: 500; color: var(--chip-texto); background: var(--chip); border-radius: 8px; padding: 5px 10px; }
+.mm-chip-alergia { color: #6b4100; background: #fdf0d8; }
+.mm-fila-total { flex: 0 0 auto; font-family: var(--serif); font-weight: 500; font-size: 20px; }
+.mm-vacio { margin: 0; padding: 28px 22px; border-top: 1px solid var(--separador); font-size: 15px; color: var(--texto-2); text-align: center; }
+.mm-error { margin: 0; padding: 16px 22px; border-radius: 14px; background: #fdecea; color: #8c1d18; font-size: 15px; font-weight: 500; }
+
+.mm-pie { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; font-size: 13px; color: #6b6572; }
+
+/* ── Inicio de sesión ── */
+.mm-login { max-width: 420px; margin: clamp(24px, 8vh, 80px) auto 0; display: flex; flex-direction: column; gap: 20px; }
+.mm-login .mm-title { font-size: clamp(30px, 6vw, 40px); }
+.mm-login p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--texto-2); }
+.mm-card { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 24px 22px; display: flex; flex-direction: column; gap: 14px; }
+.mm-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: var(--texto-dato); }
+.mm-field input {
+  height: 46px; border: 1px solid #dad4cc; border-radius: 12px; padding: 0 14px;
+  font: inherit; font-size: 16px; color: var(--texto); background: #faf9f7;
+}
+.mm-field input:focus { outline: 2px solid var(--acento); outline-offset: 1px; border-color: var(--acento); }
+.mm-btn {
+  height: 48px; border: 0; border-radius: 12px; background: var(--acento); color: #fff; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: 600; transition: background .15s;
+}
+.mm-btn:hover { background: var(--acento-osc); }
+.mm-btn:disabled { opacity: .6; cursor: default; }
+.mm-btn-google {
+  height: 48px; border: 1px solid #dad4cc; border-radius: 12px; background: #fff; color: var(--texto); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 500;
+}
+.mm-btn-google:hover { background: #faf9f7; }
+.mm-sep { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--texto-2); }
+.mm-sep::before, .mm-sep::after { content: ''; flex: 1; height: 1px; background: var(--separador); }
+.mm-login-error { margin: 0; font-size: 14px; font-weight: 500; color: #b3261e; }
+
+/* ── Celular ── */
+@media (max-width: 640px) {
+  .mm-resumen { grid-template-columns: repeat(2, 1fr); }
+  .mm-buscar { flex-basis: 100%; max-width: none; }
+  /* nombre arriba; chips y total juntos en la segunda línea */
+  .mm-fila-quien { flex-basis: 100%; }
+  .mm-chips { flex: 1 1 0; min-width: 0; padding-left: 56px; }
+  .mm-fila-total { margin-left: auto; align-self: flex-end; }
+  .mm-fila { gap: 10px 12px; }
+}

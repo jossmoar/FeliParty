@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Entrada con código QR</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 368px; height: 244px; box-sizing: border-box; padding: 12px; border: 1px dashed #8C8C8C; background: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; color: #1E1B24">
+  <div style="width: 100%; height: 100%; box-sizing: border-box; border: 1.5px solid {{accent}}; padding: 3px">
+    <div style="width: 100%; height: 100%; box-sizing: border-box; border: 1px solid {{accent}}; padding: 14px 16px; display: flex; gap: 14px">
+
+      <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 6px; color: {{accent}}">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M10.4 12.2L9 20h6l-1.4-7.8"/></svg>
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.02em">Invitación personal</span>
+        </div>
+        <p style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.12; color: #1E1B24">Algo especial te espera</p>
+        <p style="margin: 0; font-size: 12px; line-height: 1.4; color: #3F3A46">Escaneá el código con la cámara del celular para descubrir tu invitación.</p>
+        <div style="margin-top: auto; display: flex; align-items: flex-end; gap: 6px; font-size: 12px; font-weight: 500; color: #3F3A46">
+          <span>Para:</span>
+          <span style="flex: 1; height: 1px; background: #6B6572; margin-bottom: 3px"></span>
+        </div>
+      </div>
+
+      <div style="width: 0; flex-shrink: 0; border-left: 1px dashed {{accent}}"></div>
+
+      <div style="flex: 0 0 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+        <img src="/_blob/249b66740954f110fefdc6015339b330" alt="Código QR de la invitación" style="width: 112px; height: 112px; display: block">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; font-size: 13px; color: {{accent}}; text-align: center">Guardá el secreto</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6B1A3A","options":["#6B1A3A","#1E1B24","#5B2A4E","#2F4A6B"]},"$preview":{"width":368,"height":244}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#6B1A3A' };
+  }
+}
+</script>
+</body>
+</html>
