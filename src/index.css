@@ -1,9 +1,18 @@
 @import 'tailwindcss';
 
-/* Estilos base provisionales — el diseño final se define con el cliente. */
+/* Fondo general = vino oscuro de la invitación, para que en iPhone no aparezca una franja blanca
+   detrás de la barra de Safari (al rebotar el scroll o bajo la barra flotante).
+   El panel /mama usa fondo claro: agrega la clase "fondo-claro" a <html>. */
+html,
+body {
+  background: #2b0615;
+}
+html.fondo-claro,
+html.fondo-claro body {
+  background: #f6f4f1;
+}
 body {
   font-family: system-ui, sans-serif;
-  background: #fff;
   color: #111;
 }
 

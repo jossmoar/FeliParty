@@ -291,6 +291,18 @@ function Panel() {
 export function Mama() {
   const { user, loading } = useAuth()
 
+  // Este panel es de fondo claro (el resto del sitio es vino oscuro).
+  useEffect(() => {
+    document.documentElement.classList.add('fondo-claro')
+    const meta = document.querySelector('meta[name="theme-color"]')
+    const antes = meta?.getAttribute('content')
+    meta?.setAttribute('content', '#f6f4f1')
+    return () => {
+      document.documentElement.classList.remove('fondo-claro')
+      if (antes) meta?.setAttribute('content', antes)
+    }
+  }, [])
+
   let contenido
   if (loading) contenido = <p className="mm-vacio" style={{ border: 0 }}>Cargando…</p>
   else if (!user) contenido = <Entrar />
