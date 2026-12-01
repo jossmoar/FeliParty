@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 export const party = {
   birthdayKid: 'Feli',
-  age: 10,
+  age: 8,
   theme: 'Temática por definir',
   date: 'Sábado 26 de diciembre de 2026',
   time: '12:00 p.m.',
