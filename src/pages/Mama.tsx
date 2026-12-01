@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth'
 import { auth } from '../firebase/config'
 import { useAuth } from '../context/AuthContext'
-import { escucharConfirmaciones, type Confirmacion } from '../firebase/confirmaciones'
+import { eliminarConfirmacion, escucharConfirmaciones, type Confirmacion } from '../firebase/confirmaciones'
 import { esAdmin } from '../config/admins'
 import { party } from '../config/party'
 import './mama.css'
@@ -10,10 +10,10 @@ import './mama.css'
 // Panel privado de confirmaciones. Ruta: /mama
 // Especificación: Claude outputs/Panel-mama-diseno.md · referencia visual: Claude outputs/Registros.dc.html
 
-// ── Formato "29 nov, 6:05 p.m." en hora de Guatemala ──
+// ── Formato "29 nov, 6:05 p.m." en hora de Costa Rica ──
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 const partesFecha = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Guatemala',
+  timeZone: 'America/Costa_Rica',
   day: 'numeric',
   month: 'numeric',
   hour: 'numeric',
@@ -44,7 +44,8 @@ const IcoFecha = () => <svg {...ico}><rect x="3.5" y="5" width="17" height="15" 
 const IcoHora = () => <svg {...ico}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
 const IcoLugar = () => <svg {...ico}><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
 const IcoAviso = () => <svg {...ico} width={20} height={20} stroke="#8A5300"><path d="M12 3.5l9 16H3z" /><path d="M12 10v4.5M12 17.5v.01" /></svg>
-const IcoLupa = () => <svg {...ico} width={18} height={18} stroke="#6B6572"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+const IcoBasura = () => <svg {...ico} width={18} height={18}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></svg>
+const IcoLupa =() => <svg {...ico} width={18} height={18} stroke="#6B6572"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
 const IcoGoogle = () => (
   <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
     <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
@@ -156,11 +157,100 @@ function descargarCSV(items: Confirmacion[]) {
   URL.revokeObjectURL(url)
 }
 
+// ── Diálogo para confirmar la eliminación ──
+// <dialog> nativo: atrapa el foco, cierra con Esc y oculta el resto a lectores de pantalla.
+function ConfirmarEliminar({ registro, onCerrar }: { registro: Confirmacion | null; onCerrar: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const [borrando, setBorrando] = useState(false)
+  const [error, setError] = useState('')
+  // Se conserva el último registro para que el contenido no desaparezca mientras se cierra.
+  const [mostrado, setMostrado] = useState<Confirmacion | null>(registro)
+
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (registro) {
+      setMostrado(registro)
+      setError('')
+      setBorrando(false)
+      if (!d.open) d.showModal()
+    } else if (d.open) d.close()
+  }, [registro])
+
+  const cerrar = () => {
+    if (!borrando) onCerrar()
+  }
+
+  const confirmar = async () => {
+    if (!mostrado) return
+    setBorrando(true)
+    setError('')
+    try {
+      await eliminarConfirmacion(mostrado.id)
+      onCerrar()
+    } catch (err) {
+      console.error(err)
+      setError('No se pudo eliminar. Revisá tu conexión e intentá de nuevo.')
+    } finally {
+      setBorrando(false)
+    }
+  }
+
+  const c = mostrado
+  return (
+    <dialog
+      ref={ref}
+      className="mm-modal"
+      aria-labelledby="mm-modal-titulo"
+      aria-describedby="mm-modal-texto"
+      onCancel={(e) => {
+        e.preventDefault()
+        cerrar()
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) cerrar() // clic en el fondo
+      }}
+    >
+      {c && (
+        <div className="mm-modal-body">
+          <span className="mm-modal-ico" aria-hidden="true"><IcoBasura /></span>
+          <h2 id="mm-modal-titulo" className="mm-modal-titulo">¿Eliminar este registro?</h2>
+          <p id="mm-modal-texto" className="mm-modal-texto">
+            Se va a quitar de la lista y de los totales. Esta acción no se puede deshacer.
+          </p>
+
+          <div className="mm-modal-registro">
+            <span className="mm-avatar" aria-hidden="true">{iniciales(c.nombre)}</span>
+            <div className="mm-fila-nombre">
+              <strong>{c.nombre}</strong>
+              <span>
+                {plural(c.ninos, 'niño', 'niños')} · {plural(c.adultos, 'adulto', 'adultos')} · {fmt(fechaDe(c))}
+              </span>
+            </div>
+          </div>
+
+          {error && <p role="alert" className="mm-modal-error">{error}</p>}
+
+          <div className="mm-modal-acciones">
+            <button type="button" className="mm-btn-sec" onClick={cerrar} disabled={borrando} autoFocus>
+              Cancelar
+            </button>
+            <button type="button" className="mm-btn-peligro" onClick={confirmar} disabled={borrando}>
+              {borrando ? 'Eliminando…' : 'Eliminar'}
+            </button>
+          </div>
+        </div>
+      )}
+    </dialog>
+  )
+}
+
 // ── Panel ──
 function Panel() {
   const [items, setItems] = useState<Confirmacion[] | null>(null)
   const [error, setError] = useState('')
   const [q, setQ] = useState('')
+  const [aEliminar, setAEliminar] = useState<Confirmacion | null>(null)
 
   useEffect(
     () =>
@@ -265,18 +355,32 @@ function Panel() {
               <span className="mm-avatar" aria-hidden="true">{iniciales(c.nombre)}</span>
               <div className="mm-fila-nombre">
                 <strong>{c.nombre}</strong>
-                <span>Registrado el {fmt(fechaDe(c))}{c.actualizado ? ' · editado' : ''}</span>
+                <span><span className="mm-solo-desk">Registrado el </span>{fmt(fechaDe(c))}{c.actualizado ? ' · editado' : ''}</span>
               </div>
             </div>
-            <div className="mm-chips">
-              <span className="mm-chip">{plural(c.ninos, 'niño', 'niños')}</span>
-              <span className="mm-chip">{plural(c.adultos, 'adulto', 'adultos')}</span>
-              {c.alergia && <span className="mm-chip mm-chip-alergia">Alergia: {c.alergia}</span>}
+            <div className="mm-fila-datos">
+              <div className="mm-chips">
+                <span className="mm-chip">{plural(c.ninos, 'niño', 'niños')}</span>
+                <span className="mm-chip">{plural(c.adultos, 'adulto', 'adultos')}</span>
+                {c.alergia && <span className="mm-chip mm-chip-alergia">Alergia: {c.alergia}</span>}
+              </div>
+              <span className="mm-fila-total">{plural(c.ninos + c.adultos, 'persona', 'personas')}</span>
             </div>
-            <span className="mm-fila-total">{plural(c.ninos + c.adultos, 'persona', 'personas')}</span>
+            <button
+              type="button"
+              className="mm-borrar"
+              onClick={() => setAEliminar(c)}
+              aria-haspopup="dialog"
+              aria-label={`Eliminar el registro de ${c.nombre}`}
+              title="Eliminar registro"
+            >
+              <IcoBasura />
+            </button>
           </div>
         ))}
       </section>
+
+      <ConfirmarEliminar registro={aEliminar} onCerrar={() => setAEliminar(null)} />
 
       <div className="mm-pie">
         {lista.length > 0 && (

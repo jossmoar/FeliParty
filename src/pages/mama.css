@@ -100,11 +100,82 @@
 .mm-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 260px; }
 .mm-chip { font-size: 13px; font-weight: 500; color: var(--chip-texto); background: var(--chip); border-radius: 8px; padding: 5px 10px; }
 .mm-chip-alergia { color: #6b4100; background: #fdf0d8; }
+/* En escritorio el contenedor no existe para el layout: chips y total son parte de la fila. */
+.mm-fila-datos { display: contents; }
 .mm-fila-total { flex: 0 0 auto; font-family: var(--serif); font-weight: 500; font-size: 20px; }
+.mm-borrar {
+  flex: 0 0 auto; width: 44px; height: 44px; margin: -6px -10px -6px -12px; border: 0; border-radius: 12px;
+  background: none; color: var(--texto-2); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s;
+}
+.mm-borrar:hover, .mm-borrar:focus-visible { background: #fdecea; color: #b3261e; }
+.mm-borrar:focus-visible { outline: 2px solid #b3261e; outline-offset: 1px; }
+.mm-borrar:disabled { opacity: .4; cursor: default; }
 .mm-vacio { margin: 0; padding: 28px 22px; border-top: 1px solid var(--separador); font-size: 15px; color: var(--texto-2); text-align: center; }
 .mm-error { margin: 0; padding: 16px 22px; border-radius: 14px; background: #fdecea; color: #8c1d18; font-size: 15px; font-weight: 500; }
 
 .mm-pie { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; font-size: 13px; color: #6b6572; }
+
+/* ── Diálogo de confirmación (tarjeta centrada; en celular, hoja desde abajo) ── */
+@keyframes mm-aparecer { from { opacity: 0; transform: translateY(8px) scale(.98) } to { opacity: 1; transform: none } }
+@keyframes mm-subir { from { transform: translateY(100%) } to { transform: none } }
+@keyframes mm-fondo { from { opacity: 0 } to { opacity: 1 } }
+
+.mm-modal {
+  width: calc(100% - 32px); max-width: 420px; padding: 0; border: 0; border-radius: 20px;
+  background: var(--tarjeta); color: var(--texto);
+  box-shadow: 0 24px 64px rgba(30, 27, 36, .22), 0 2px 8px rgba(30, 27, 36, .08);
+}
+.mm-modal[open] { animation: mm-aparecer .18s ease-out; }
+.mm-modal::backdrop { background: rgba(30, 27, 36, .42); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.mm-modal[open]::backdrop { animation: mm-fondo .18s ease-out; }
+
+.mm-modal-body { padding: 28px 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mm-modal-ico {
+  width: 52px; height: 52px; border-radius: 26px; background: #fdecea; color: #b3261e;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+}
+.mm-modal-ico svg { width: 24px; height: 24px; }
+.mm-modal-titulo { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.2; }
+.mm-modal-texto { margin: 8px 0 0; max-width: 320px; font-size: 15px; line-height: 1.5; color: var(--texto-2); }
+
+.mm-modal-registro {
+  width: 100%; margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: var(--fondo);
+  display: flex; align-items: center; gap: 14px; text-align: left;
+}
+.mm-modal-registro .mm-avatar { background: #fff; }
+
+.mm-modal-error { width: 100%; margin: 14px 0 0; font-size: 14px; font-weight: 500; color: #b3261e; }
+
+.mm-modal-acciones { width: 100%; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mm-btn-sec, .mm-btn-peligro {
+  height: 48px; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.mm-btn-sec { border: 1px solid #dad4cc; background: #fff; color: var(--texto); }
+.mm-btn-sec:hover { background: var(--fondo); }
+.mm-btn-peligro { border: 0; background: #b3261e; color: #fff; }
+.mm-btn-peligro:hover { background: #8c1d18; }
+.mm-btn-sec:focus-visible, .mm-btn-peligro:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.mm-btn-sec:disabled, .mm-btn-peligro:disabled { opacity: .6; cursor: default; }
+
+@media (max-width: 640px) {
+  .mm-modal {
+    width: 100%; max-width: none; margin: auto 0 0; border-radius: 22px 22px 0 0;
+    max-height: calc(100dvh - 24px);
+  }
+  .mm-modal[open] { animation: mm-subir .24s cubic-bezier(.2, .8, .2, 1); }
+  .mm-modal-body { padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); }
+  /* tirador decorativo de la hoja */
+  .mm-modal-body::before { content: ''; width: 40px; height: 4px; border-radius: 2px; background: #dad4cc; margin-bottom: 20px; }
+  /* en celular: acción principal arriba, ambas a todo el ancho */
+  .mm-modal-acciones { grid-template-columns: 1fr; }
+  .mm-btn-peligro { order: -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-modal[open], .mm-modal[open]::backdrop { animation: none; }
+}
 
 /* ── Inicio de sesión ── */
 .mm-login { max-width: 420px; margin: clamp(24px, 8vh, 80px) auto 0; display: flex; flex-direction: column; gap: 20px; }
@@ -136,9 +207,23 @@
 @media (max-width: 640px) {
   .mm-resumen { grid-template-columns: repeat(2, 1fr); }
   .mm-buscar { flex-basis: 100%; max-width: none; }
-  /* nombre arriba; chips y total juntos en la segunda línea */
-  .mm-fila-quien { flex-basis: 100%; }
-  .mm-chips { flex: 1 1 0; min-width: 0; padding-left: 56px; }
-  .mm-fila-total { margin-left: auto; align-self: flex-end; }
-  .mm-fila { gap: 10px 12px; }
+  /* fila 1: avatar + nombre + basurero
+     fila 2: chips + total a la derecha (desde 400px) · por debajo de 400px el total baja (ver abajo) */
+  .mm-fila { padding: 16px; gap: 10px 12px; }
+  .mm-lista-head { padding: 18px 16px; }
+  .mm-fila-quien { flex: 1 1 calc(100% - 56px); order: 0; }
+  .mm-borrar { order: 1; margin: -4px -10px 0 0; align-self: flex-start; }
+  .mm-fila-datos {
+    order: 2; flex: 1 1 100%; min-width: 0; padding-left: 56px; margin-top: -2px;
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 8px 12px;
+  }
+  .mm-chips { flex: 1 1 0; min-width: 0; }
+  .mm-fila-total { flex: 0 0 auto; font-size: 18px; }
+  .mm-solo-desk { display: none; }
+}
+
+/* Menos de 400px: el total va siempre en su propia línea, debajo de los chips */
+@media (max-width: 399px) {
+  .mm-fila-datos { flex-wrap: wrap; }
+  .mm-chips, .mm-fila-total { flex: 1 1 100%; }
 }

@@ -129,6 +129,8 @@
 .d3-field-sub { font-size: 15px; color: var(--rosa-texto); }
 .d3-link { margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--rosa); }
 .d3-link:hover { color: #fff; }
+.d3-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.d3-links .d3-link { padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
 
 .d3-tip { display: flex; gap: 12px; align-items: center; padding: 14px 18px; border-radius: 16px; background: var(--vino); }
 .d3-tip p { margin: 0; font-size: 15px; line-height: 1.45; }

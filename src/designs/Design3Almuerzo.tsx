@@ -217,7 +217,10 @@ function Invitacion({ inv }: { inv: Invitation }) {
             <span className="d3-field-label">Lugar</span>
             <span className="d3-field-value">{party.place}</span>
             <span className="d3-field-sub">{party.address}</span>
-            <a className="d3-link" href={party.mapsUrl} target="_blank" rel="noreferrer">Ver en el mapa</a>
+            <span className="d3-links">
+              <a className="d3-link" href={party.wazeUrl} target="_blank" rel="noreferrer">Abrir en Waze</a>
+              <a className="d3-link" href={party.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a>
+            </span>
           </div>
         </div>
       </section>

@@ -13,9 +13,10 @@ export const party = {
   // Fecha límite para confirmar asistencia
   rsvpDeadline: '18 de diciembre',
   place: 'Casa de habitación',
-  address: 'Dirección del lugar, Ciudad de Guatemala',
-  // Pegá aquí el link de Google Maps de la casa (Compartir → Copiar vínculo)
-  mapsUrl: 'https://maps.google.com/?q=Ciudad+de+Guatemala',
+  address: 'Calle La Paulina, Santa Bárbara, Heredia',
+  // Links del mapa (Waze: Compartir → Copiar enlace). Coordenadas: 10.035174, -84.166324
+  wazeUrl: 'https://waze.com/ul/hd1u1hdzgn',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=10.035174,-84.166324',
   dressCode: 'Ropa cómoda para jugar',
   notes: 'Trae muchas ganas de divertirte.',
   // WhatsApp de los papás para dudas (con código de país, sin +)

@@ -1,6 +1,7 @@
 import {
   addDoc,
   collection,
+  deleteDoc,
   doc,
   onSnapshot,
   orderBy,
@@ -39,6 +40,11 @@ export async function crearConfirmacion(datos: DatosConfirmacion): Promise<strin
 /** Actualiza una confirmación ya enviada (el invitado tocó "Editar mi respuesta"). */
 export async function actualizarConfirmacion(id: string, datos: DatosConfirmacion): Promise<void> {
   await updateDoc(doc(db, 'confirmaciones', id), { ...datos, actualizado: serverTimestamp() })
+}
+
+/** Elimina una confirmación (solo administradores, ver firestore.rules). */
+export async function eliminarConfirmacion(id: string): Promise<void> {
+  await deleteDoc(doc(db, 'confirmaciones', id))
 }
 
 /** Escucha todas las confirmaciones en tiempo real (más recientes primero). */
